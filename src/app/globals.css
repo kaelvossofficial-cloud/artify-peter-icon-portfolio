@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #F6F4EE;
+  --surface: #ECE9E0;
+  --surface-bright: #FFFFFF;
+  --ink: #111318;
+  --ink-muted: #525661;
+  --hairline: #DBD7CC;
+  --accent: #D94426;
+  --accent-hover: #B8351B;
+  --obsidian: #0E1117;
+  --clay-footer: #E5DDD0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-obsidian: var(--obsidian);
+  --color-clay: var(--clay-footer);
+
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Counter-scrolling editorial mosaic columns (Atrium MTL rhythm) */
+@keyframes colUp {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes colDown {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mosaic-track-up {
+  animation: colUp 26s linear infinite;
+  will-change: transform;
+}
+
+.mosaic-track-down {
+  animation: colDown 28s linear infinite;
+  will-change: transform;
+}
+
+.mosaic-stage:hover .mosaic-track-up,
+.mosaic-stage:hover .mosaic-track-down,
+.mosaic-stage:focus-within .mosaic-track-up,
+.mosaic-stage:focus-within .mosaic-track-down {
+  animation-play-state: paused;
+}
+
+/* Blind-embossed letterpress typography (Paper Cupboard inspired) */
+.letterpress-wordmark {
+  color: #D7CCB9;
+  text-shadow:
+    1px 1.5px 1px rgba(255, 250, 240, 0.72),
+    -1px -1.2px 1.5px rgba(78, 52, 32, 0.34);
+  user-select: none;
+}
+
+/* Subtle paper & tile micro-grain */
+.grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mosaic-track-up,
+  .mosaic-track-down {
+    animation: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
