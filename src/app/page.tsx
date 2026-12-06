@@ -2,8 +2,10 @@
 
 import React, { useCallback, useState } from "react";
 import { IconProject, OfferTier, PROJECTS } from "@/data/portfolio";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { KineticMarquee } from "@/components/KineticMarquee";
 import { SilentLeakSection } from "@/components/SilentLeakSection";
 import { CollectionGallery } from "@/components/CollectionGallery";
 import { LiveHomeScreenLab } from "@/components/LiveHomeScreenLab";
@@ -14,6 +16,7 @@ import { GuaranteeBand } from "@/components/GuaranteeBand";
 import { FaqAndBriefSection } from "@/components/FaqAndBriefSection";
 import { LetterpressFooter } from "@/components/LetterpressFooter";
 import { ProjectModal } from "@/components/ProjectModal";
+import { MobileActionDock } from "@/components/MobileActionDock";
 
 export default function Home() {
   const [activeProject, setActiveProject] = useState<IconProject | null>(null);
@@ -58,6 +61,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
+      <ScrollProgressBar />
       <Navbar onOpenBrief={scrollToBrief} />
 
       <main id="main-content">
@@ -65,6 +69,7 @@ export default function Home() {
           onSelectProject={setActiveProject}
           onOpenBrief={scrollToBrief}
         />
+        <KineticMarquee />
         <SilentLeakSection />
         <CollectionGallery onSelectProject={setActiveProject} />
         <LiveHomeScreenLab />
@@ -79,6 +84,8 @@ export default function Home() {
       </main>
 
       <LetterpressFooter />
+
+      <MobileActionDock onOpenBrief={scrollToBrief} />
 
       <ProjectModal
         project={activeProject}

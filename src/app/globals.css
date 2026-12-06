@@ -68,6 +68,16 @@ body {
   }
 }
 
+/* Continuous horizontal marquee ticker */
+@keyframes marqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .mosaic-track-up {
   animation: colUp 26s linear infinite;
   will-change: transform;
@@ -85,6 +95,31 @@ body {
   animation-play-state: paused;
 }
 
+.marquee-track {
+  animation: marqueeSlide 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Pixel Grid Hover diagonal dissolve (motionsites.ai Pixel Grid Hover) */
+.pixel-cell {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d-out, 0ms);
+}
+
+.group:hover .pixel-cell,
+.group:focus-visible .pixel-cell {
+  opacity: 0.16;
+  transform: scale(1);
+  transition-delay: var(--d-in, 0ms);
+}
+
 /* Blind-embossed letterpress typography (Paper Cupboard inspired) */
 .letterpress-wordmark {
   color: #D7CCB9;
@@ -99,13 +134,23 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
+/* Hide mobile horizontal scrollbar cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Accessible reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .mosaic-track-up,
-  .mosaic-track-down {
+  .mosaic-track-down,
+  .marquee-track {
     animation: none !important;
     transform: none !important;
   }

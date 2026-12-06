@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useRef } from "react";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { IconProject, PROJECTS } from "@/data/portfolio";
 import { PeterMark } from "./PeterMark";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface HeroSectionProps {
   onSelectProject: (project: IconProject) => void;
@@ -39,9 +40,20 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
           opacity: 0,
           duration: 0.6,
           stagger: 0.08,
-          delay: 0.18,
+          delay: 0.16,
           ease: "power3.out",
           clearProps: "transform,opacity",
+        });
+
+        gsap.to(".hero-mosaic-parallax", {
+          yPercent: -5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
         });
       });
     },
@@ -61,14 +73,14 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
     {
       kind: "project",
       project: byId("unomu"),
-      image: "/assets/work/unomu-dock.webp",
+      image: "/assets/studio-work/unomu-studio.webp",
       label: "unomu Shipping",
     },
     {
       kind: "project",
       project: byId("dova"),
-      image: "/assets/work/dova-iphone.webp",
-      label: "Dova iPhone",
+      image: "/assets/studio-work/dova-studio.webp",
+      label: "Dova Messaging",
     },
     {
       kind: "studio",
@@ -81,7 +93,7 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
     {
       kind: "project",
       project: byId("fubo"),
-      image: "/assets/work/fubo-dock.webp",
+      image: "/assets/studio-work/fubo-studio.webp",
       label: "Fubo Arena",
     },
     {
@@ -94,13 +106,13 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
     {
       kind: "project",
       project: byId("ai-wave"),
-      image: "/assets/work/ai-wave-dock.webp",
+      image: "/assets/studio-work/ai-studio.webp",
       label: "Synapse AI",
     },
     {
       kind: "project",
       project: byId("productivity"),
-      image: "/assets/work/productivity-dock.webp",
+      image: "/assets/studio-work/leaf-studio.webp",
       label: "Leaf Focus",
     },
   ];
@@ -109,13 +121,13 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
     {
       kind: "project",
       project: byId("social-swoosh"),
-      image: "/assets/work/social-swoosh-dock.webp",
+      image: "/assets/studio-work/zeta-studio.webp",
       label: "Zeta Social",
     },
     {
       kind: "project",
       project: byId("meditation"),
-      image: "/assets/work/meditation-dock.webp",
+      image: "/assets/studio-work/still-studio.webp",
       label: "Still Meditation",
     },
     {
@@ -128,9 +140,18 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
     {
       kind: "project",
       project: byId("pluxi"),
-      image: "/assets/work/pluxi-board.webp",
+      image: "/assets/studio-work/pluxi-studio.webp",
       label: "Pluxi Puzzle",
     },
+  ];
+
+  const mobileDeckProjects = [
+    byId("dova"),
+    byId("unomu"),
+    byId("fubo"),
+    byId("productivity"),
+    byId("ai-wave"),
+    byId("social-swoosh"),
   ];
 
   const renderCell = (cell: MosaicCell, key: string) => {
@@ -200,16 +221,16 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
       ref={heroRef}
       className="relative border-b border-hairline bg-paper"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-5 pb-12 pt-8 sm:px-8 lg:min-h-[calc(100svh-64px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12 lg:py-10">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 px-5 pb-10 pt-7 sm:px-8 lg:min-h-[calc(100svh-64px)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12 lg:py-10">
         {/* Left Editorial Column */}
         <div className="flex flex-col justify-between lg:col-span-6 lg:pr-4">
           <div>
-            <p className="hero-fade-in mb-5 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
+            <p className="hero-fade-in mb-4 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
               <span className="inline-block h-[1px] w-7 bg-ink" aria-hidden="true" />
               <span>App Icon & Logo Designer · New Delhi · 30+ Startups</span>
             </p>
 
-            <h1 className="font-display text-[clamp(3.15rem,7vw,6.15rem)] font-black uppercase leading-[0.9] tracking-[-0.045em] text-ink">
+            <h1 className="font-display text-[clamp(3.1rem,7vw,6.15rem)] font-black uppercase leading-[0.9] tracking-[-0.045em] text-ink">
               <span className="block overflow-hidden">
                 <span className="hero-line-inner block">APP ICONS</span>
               </span>
@@ -226,11 +247,11 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
               </span>
             </h1>
 
-            <p className="hero-fade-in mt-6 max-w-[46ch] text-base leading-[1.6] text-ink-muted sm:text-lg">
+            <p className="hero-fade-in mt-5 max-w-[46ch] text-base leading-[1.6] text-ink-muted sm:text-lg">
               Minimal by design, sharp at 60 pixels. Hand-drawn vector icons for iOS, Android, and macOS startups ready to win the split-second glance.
             </p>
 
-            <div className="hero-fade-in mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-5">
+            <div className="hero-fade-in mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <button
                 type="button"
                 onClick={onOpenBrief}
@@ -251,10 +272,25 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
                 />
               </a>
             </div>
+
+            {/* Mobile Psychological Trust Strip */}
+            <div className="hero-fade-in mt-5 flex items-center gap-3 border-t border-hairline pt-4 lg:hidden">
+              <img
+                src="/assets/work/avatar-peter.webp"
+                alt="Artify Peter avatar"
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-full border border-ink/20 object-cover"
+              />
+              <p className="font-mono text-[11px] leading-snug text-ink-muted">
+                <strong className="font-semibold text-ink">30+ founders</strong> ·{" "}
+                50/50 phone-approval guarantee
+              </p>
+            </div>
           </div>
 
           {/* Hairline Ledger Proof Strip */}
-          <dl className="hero-fade-in mt-9 grid grid-cols-3 divide-x divide-hairline border-t border-hairline pt-5">
+          <dl className="hero-fade-in mt-7 grid grid-cols-3 divide-x divide-hairline border-t border-hairline pt-5 lg:mt-9">
             <div className="flex flex-col justify-between pr-3">
               <dt className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-muted">
                 Clients Served
@@ -289,8 +325,7 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
             aria-label="Shipped app icon showcase mosaic"
             className="mosaic-stage relative hidden h-[560px] overflow-hidden border border-hairline bg-surface p-3 lg:block xl:h-[640px]"
           >
-            <div className="grid h-full grid-cols-3 gap-3">
-              {/* Col 1: Up */}
+            <div className="hero-mosaic-parallax grid h-full grid-cols-3 gap-3">
               <div className="overflow-hidden">
                 <div className="mosaic-track-up flex flex-col gap-3">
                   {col1.map((c, idx) => renderCell(c, `c1a-${idx}`))}
@@ -298,7 +333,6 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
                 </div>
               </div>
 
-              {/* Col 2: Down */}
               <div className="overflow-hidden">
                 <div className="mosaic-track-down flex flex-col gap-3">
                   {col2.map((c, idx) => renderCell(c, `c2a-${idx}`))}
@@ -306,7 +340,6 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
                 </div>
               </div>
 
-              {/* Col 3: Up */}
               <div className="overflow-hidden">
                 <div className="mosaic-track-up flex flex-col gap-3">
                   {col3.map((c, idx) => renderCell(c, `c3a-${idx}`))}
@@ -315,7 +348,6 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
               </div>
             </div>
 
-            {/* Subtle top/bottom fade edges into warm stone */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-surface via-surface/50 to-transparent"
@@ -326,32 +358,48 @@ export function HeroSection({ onSelectProject, onOpenBrief }: HeroSectionProps) 
             />
           </div>
 
-          {/* Mobile / Tablet Compact Grid Strip */}
-          <div className="grid grid-cols-3 gap-2.5 lg:hidden">
-            {[
-              { project: byId("dova"), image: "/assets/work/dova-iphone.webp", name: "Dova" },
-              { project: byId("unomu"), image: "/assets/work/unomu-dock.webp", name: "unomu" },
-              { project: byId("fubo"), image: "/assets/work/fubo-dock.webp", name: "Fubo" },
-            ].map((item) => (
-              <button
-                key={item.name}
-                type="button"
-                onClick={() => onSelectProject(item.project)}
-                className="group relative aspect-square cursor-pointer overflow-hidden border border-hairline bg-[#0E1117]"
-                aria-label={`Inspect ${item.name} icon`}
-              >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  width={300}
-                  height={300}
-                  className="h-full w-full object-cover"
-                />
-                <span className="absolute bottom-0 left-0 bg-paper px-2 py-0.5 font-mono text-[10px] font-medium uppercase text-ink">
-                  {item.name}
-                </span>
-              </button>
-            ))}
+          {/* Mobile Redesigned Horizontal Snap-Scroll Icon Deck */}
+          <div className="lg:hidden">
+            <div className="mb-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+              <span>Studio Plates · 01–06</span>
+              <span className="inline-flex items-center gap-1 text-accent">
+                <span>Swipe to inspect</span>
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </span>
+            </div>
+
+            <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1">
+              {mobileDeckProjects.map((project) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => onSelectProject(project)}
+                  aria-label={`Inspect ${project.appName} studio icon`}
+                  className="group relative w-[64vw] max-w-[250px] shrink-0 snap-start cursor-pointer overflow-hidden border border-hairline bg-[#0E1117] text-left"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden">
+                    <img
+                      src={project.primaryImage}
+                      alt={project.title}
+                      width={400}
+                      height={300}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between border-t border-hairline bg-paper px-3 py-2.5">
+                    <div>
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-accent">
+                        {project.index} · {project.category}
+                      </span>
+                      <span className="font-display text-sm font-black uppercase text-ink">
+                        {project.appName}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-ink" aria-hidden="true" />
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>

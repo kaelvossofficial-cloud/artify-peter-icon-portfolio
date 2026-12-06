@@ -1,8 +1,16 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy, ExternalLink, Plus } from "lucide-react";
-import { FAQS, OFFER_TIERS, SOCIAL_LINKS } from "@/data/portfolio";
+import Link from "next/link";
+import { ArrowUpRight, Check, Copy, ExternalLink, Lock, Plus } from "lucide-react";
+import {
+  CRM_STORAGE_KEY,
+  CRMLead,
+  FAQS,
+  INITIAL_CRM_LEADS,
+  OFFER_TIERS,
+  SOCIAL_LINKS,
+} from "@/data/portfolio";
 
 interface FaqAndBriefSectionProps {
   selectedTierId: string;
@@ -84,6 +92,30 @@ export function FaqAndBriefSection({
     const foundErrors = validate();
     setErrors(foundErrors);
     if (Object.keys(foundErrors).length === 0) {
+      try {
+        const raw = window.localStorage.getItem(CRM_STORAGE_KEY);
+        const existing: CRMLead[] = raw ? JSON.parse(raw) : INITIAL_CRM_LEADS;
+        const newLead: CRMLead = {
+          id: `lead-${Date.now()}`,
+          name: name.trim(),
+          contact: contact.trim(),
+          appName: appName.trim(),
+          tierId: selectedTier.id,
+          tierName: selectedTier.name,
+          valueUsd: selectedTier.priceNum,
+          platforms: [...platforms],
+          stage: "New",
+          notes: notes.trim(),
+          createdAt: new Date().toISOString().slice(0, 10),
+          source: "Portfolio Brief",
+        };
+        window.localStorage.setItem(
+          CRM_STORAGE_KEY,
+          JSON.stringify([newLead, ...existing])
+        );
+      } catch {
+        // Ignore storage quota errors
+      }
       setSubmitted(true);
     }
   };

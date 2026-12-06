@@ -1,12 +1,47 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { SOCIAL_LINKS } from "@/data/portfolio";
 import { PeterMark } from "./PeterMark";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 export function LetterpressFooter() {
+  const footerRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".footer-wordmark-anim",
+          { yPercent: 25, scale: 0.96 },
+          {
+            yPercent: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: "top 88%",
+              end: "bottom bottom",
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+    },
+    { scope: footerRef }
+  );
+
   return (
-    <footer className="relative overflow-hidden bg-clay text-[#3E2A1C]">
+    <footer
+      ref={footerRef}
+      className="relative overflow-hidden bg-clay pb-16 text-[#3E2A1C] md:pb-0"
+    >
       {/* Tactile Paper Grain Overlay */}
       <div
         aria-hidden="true"
@@ -80,12 +115,12 @@ export function LetterpressFooter() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#brief"
+                  <Link
+                    href="/crm"
                     className="transition-colors hover:text-accent"
                   >
-                    Start a Brief
-                  </a>
+                    Studio CRM
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -157,7 +192,7 @@ export function LetterpressFooter() {
       <div className="relative z-10 mt-14 w-full overflow-hidden px-2 pb-2 sm:mt-20">
         <p
           aria-hidden="true"
-          className="letterpress-wordmark whitespace-nowrap text-center font-display text-[clamp(3.3rem,13.6vw,13.5rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]"
+          className="footer-wordmark-anim letterpress-wordmark whitespace-nowrap text-center font-display text-[clamp(3.3rem,13.6vw,13.5rem)] font-black uppercase leading-[0.82] tracking-[-0.045em]"
         >
           ARTIFY PETER
         </p>

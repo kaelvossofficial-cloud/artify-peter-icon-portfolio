@@ -46,7 +46,7 @@ export function LiveHomeScreenLab() {
   return (
     <section
       id="live-lab"
-      className="border-b border-hairline bg-surface py-20 lg:py-28"
+      className="border-b border-hairline bg-surface py-16 lg:py-28"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Header */}
@@ -71,15 +71,15 @@ export function LiveHomeScreenLab() {
         </div>
 
         {/* Interactive Stage + Controls + Verified Chart Proof */}
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Controls */}
-          <div className="space-y-8 lg:col-span-5">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* Controls — On mobile, compact thumb bar sits right above the phone */}
+          <div className="space-y-6 lg:col-span-5 lg:space-y-8">
             {/* Step A: Pick Real Icon */}
             <div>
               <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                 01 · Choose Shipped Mark
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+              <div className="no-scrollbar -mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0">
                 {LIVE_LAB_ICONS.map((icon) => {
                   const selected = icon.id === activeIcon.id;
                   return (
@@ -90,7 +90,7 @@ export function LiveHomeScreenLab() {
                         setSelectedId(icon.id);
                         setShowGenericBefore(false);
                       }}
-                      className={`flex min-h-[48px] cursor-pointer items-center gap-3 border px-3 py-2 text-left transition-colors ${
+                      className={`flex min-h-[46px] shrink-0 cursor-pointer items-center gap-2.5 border px-3 py-2 text-left transition-colors ${
                         selected
                           ? "border-ink bg-ink text-paper"
                           : "border-ink/20 bg-paper text-ink hover:border-ink"
@@ -99,11 +99,11 @@ export function LiveHomeScreenLab() {
                       <img
                         src={icon.lightIcon}
                         alt={icon.label}
-                        width={28}
-                        height={28}
-                        className="h-7 w-7 shrink-0 object-contain"
+                        width={26}
+                        height={26}
+                        className="h-6 w-6 shrink-0 object-contain"
                       />
-                      <span className="truncate font-mono text-xs font-medium uppercase tracking-[0.04em]">
+                      <span className="whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.04em]">
                         {icon.label}
                       </span>
                     </button>
@@ -113,12 +113,12 @@ export function LiveHomeScreenLab() {
             </div>
 
             {/* Step B: iOS Appearance & Wallpaper */}
-            <div className="grid grid-cols-1 gap-6 border-t border-ink/15 pt-6 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 border-t border-ink/15 pt-5 sm:grid-cols-2">
               <div>
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                   02 · iOS Mode
                 </p>
-                <div className="mt-3 flex border border-ink/20 bg-paper">
+                <div className="mt-2.5 flex border border-ink/20 bg-paper">
                   {(
                     [
                       { id: "light", label: "Light", Icon: Sun },
@@ -149,7 +149,7 @@ export function LiveHomeScreenLab() {
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                   03 · Wallpaper
                 </p>
-                <div className="mt-3 flex border border-ink/20 bg-paper">
+                <div className="mt-2.5 flex border border-ink/20 bg-paper">
                   {(
                     [
                       { id: "navy", label: "Navy" },
@@ -177,8 +177,8 @@ export function LiveHomeScreenLab() {
             </div>
 
             {/* Step C: Before vs After Generic Template Toggle */}
-            <div className="border-t border-ink/15 pt-6">
-              <div className="flex items-center justify-between gap-4">
+            <div className="border-t border-ink/15 pt-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-muted">
                     04 · Contrast Check
@@ -203,8 +203,8 @@ export function LiveHomeScreenLab() {
               </div>
             </div>
 
-            {/* Active Note */}
-            <div className="border-l-2 border-accent bg-paper/70 p-4">
+            {/* Active Note (Desktop) */}
+            <div className="hidden border-l-2 border-accent bg-paper/70 p-4 lg:block">
               <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                 {activeIcon.appName} · {activeIcon.categoryLabel}
               </p>
@@ -220,7 +220,6 @@ export function LiveHomeScreenLab() {
               <div
                 className={`relative overflow-hidden rounded-[36px] px-5 pb-6 pt-4 transition-colors duration-300 ${WALLPAPER_CLASSES[wallpaper]}`}
               >
-                {/* Status Bar & Dynamic Island */}
                 <div className="flex items-center justify-between px-1">
                   <span
                     className={`font-sans text-xs font-semibold tracking-tight ${
@@ -242,9 +241,8 @@ export function LiveHomeScreenLab() {
                   </span>
                 </div>
 
-                {/* App Grid (2 rows) */}
+                {/* App Grid */}
                 <div className="mt-8 grid grid-cols-4 gap-x-3.5 gap-y-5">
-                  {/* Featured Active App Icon */}
                   <div className="relative flex flex-col items-center">
                     <div className="relative h-14 w-14">
                       {showGenericBefore ? (
@@ -364,7 +362,7 @@ export function LiveHomeScreenLab() {
                   </div>
                 </div>
 
-                {/* Search Results Comparison Card Inside Device */}
+                {/* App Store Preview Card */}
                 <div
                   className={`mt-7 rounded-2xl border p-3.5 backdrop-blur-md transition-colors ${
                     iosMode === "dark"
@@ -372,7 +370,7 @@ export function LiveHomeScreenLab() {
                       : "border-white/25 bg-white/15 text-white"
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.06em] opacity-80">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.06em] opacity-80">
                     <span>App Store Preview</span>
                     <span>{showGenericBefore ? "Generic" : "Artify Peter"}</span>
                   </div>
@@ -456,8 +454,7 @@ export function LiveHomeScreenLab() {
           </div>
 
           {/* Right Verified Proof Column */}
-          <div className="space-y-6 lg:col-span-3">
-            {/* #1 in Brazil Short Proof Card */}
+          <div className="space-y-5 lg:col-span-3">
             <div className="border border-ink/15 bg-paper p-4">
               <div className="flex items-center gap-4">
                 <img
@@ -481,7 +478,6 @@ export function LiveHomeScreenLab() {
               </div>
             </div>
 
-            {/* Real Community Comments */}
             <div className="divide-y divide-hairline border border-ink/15 bg-paper">
               <div className="px-4 py-3">
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">

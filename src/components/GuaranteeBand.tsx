@@ -1,15 +1,49 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface GuaranteeBandProps {
   onOpenBrief: () => void;
 }
 
 export function GuaranteeBand({ onOpenBrief }: GuaranteeBandProps) {
+  const bandRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".guarantee-bg-parallax",
+          { yPercent: -8, scale: 1.08 },
+          {
+            yPercent: 8,
+            scale: 1.02,
+            ease: "none",
+            scrollTrigger: {
+              trigger: bandRef.current,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+    },
+    { scope: bandRef }
+  );
+
   return (
-    <section className="relative overflow-hidden bg-obsidian py-24 text-white lg:py-32">
+    <section
+      ref={bandRef}
+      className="relative overflow-hidden bg-obsidian py-24 text-white lg:py-32"
+    >
       {/* Nano Banana Obsidian Architectural Visual + High-Contrast Scrim */}
       <img
         src="/assets/studio/obsidian-guarantee-bg.webp"
@@ -17,7 +51,7 @@ export function GuaranteeBand({ onOpenBrief }: GuaranteeBandProps) {
         aria-hidden="true"
         width={1376}
         height={768}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+        className="guarantee-bg-parallax pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
       />
       <div
         aria-hidden="true"

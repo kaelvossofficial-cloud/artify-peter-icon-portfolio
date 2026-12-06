@@ -5,6 +5,29 @@ export type ProjectCategory =
   | "Sports & Logistics"
   | "Consumer & Games";
 
+export type LeadStage =
+  | "New"
+  | "Contacted"
+  | "Qualified"
+  | "Proposal Sent"
+  | "Won"
+  | "Lost";
+
+export interface CRMLead {
+  id: string;
+  name: string;
+  contact: string;
+  appName: string;
+  tierId: string;
+  tierName: string;
+  valueUsd: number;
+  platforms: string[];
+  stage: LeadStage;
+  notes: string;
+  createdAt: string;
+  source: string;
+}
+
 export interface IconProject {
   id: string;
   index: string;
@@ -43,6 +66,7 @@ export interface OfferTier {
   index: string;
   name: string;
   price: string;
+  priceNum: number;
   splitNote: string;
   turnaround: string;
   bestFor: string;
@@ -64,12 +88,88 @@ export interface FaqItem {
   answer: string;
 }
 
+export const CRM_PASSCODE = "PETER2026";
+export const CRM_STORAGE_KEY = "artify_peter_crm_leads_v1";
+
 export const SOCIAL_LINKS = {
   threads: "https://www.threads.com/@artify_peter",
   instagram: "https://www.instagram.com/artify_peter",
   contra: "https://contra.com/uncut_ayu_6izk5adf/work",
   youtube: "https://www.youtube.com/@artifypeter",
 };
+
+export const INITIAL_CRM_LEADS: CRMLead[] = [
+  {
+    id: "lead-dova",
+    name: "Ryan Hamby",
+    contact: "@ry_hamby",
+    appName: "Dova Messaging",
+    tierId: "flagship",
+    tierName: "Flagship Icon System",
+    valueUsd: 790,
+    platforms: ["iOS", "Android"],
+    stage: "Won",
+    notes: "Loved the dark mode cyan facets. Delivered full wireframe + iOS 18 light/dark kit.",
+    createdAt: "2026-11-30",
+    source: "Threads",
+  },
+  {
+    id: "lead-unomu",
+    name: "Tariq Al-Mansoor",
+    contact: "tariq@unomu.ship",
+    appName: "unomu Freight",
+    tierId: "sprint",
+    tierName: "Icon Sprint",
+    valueUsd: 390,
+    platforms: ["iOS"],
+    stage: "Won",
+    notes: "3-plane crimson sailboat icon. Approved first round on iPhone home screen.",
+    createdAt: "2026-12-04",
+    source: "Threads",
+  },
+  {
+    id: "lead-sfi",
+    name: "Sami F.",
+    contact: "@sfi0503",
+    appName: "PulseNote AI",
+    tierId: "brand-kit",
+    tierName: "Icon + App Brand Kit",
+    valueUsd: 1450,
+    platforms: ["iOS", "macOS", "App Logo + Brand"],
+    stage: "Proposal Sent",
+    notes: "Replied on Threads post asking to talk about custom icon + app identity.",
+    createdAt: "2026-12-05",
+    source: "Threads",
+  },
+  {
+    id: "lead-bernardo",
+    name: "Bernardo Reyes",
+    contact: "@bernardomareyes",
+    appName: "RotaTrack",
+    tierId: "flagship",
+    tierName: "Flagship Icon System",
+    valueUsd: 790,
+    platforms: ["iOS", "Android"],
+    stage: "Qualified",
+    notes: "Asked 'Can you make one for mine?' on Dova thread. Needs Light + Dark parity.",
+    createdAt: "2026-12-05",
+    source: "Threads",
+  },
+  {
+    id: "lead-iosguy",
+    name: "Marcus Chen",
+    contact: "@theiosguy101",
+    appName: "FocusGrid",
+    tierId: "sprint",
+    tierName: "Icon Sprint",
+    valueUsd: 390,
+    platforms: ["iOS", "macOS"],
+    stage: "Contacted",
+    notes: "Sent DM on Threads. Reviewing competitor shelf references.",
+    createdAt: "2026-12-06",
+    source: "Threads",
+  },
+];
 
 export const PROJECTS: IconProject[] = [
   {
@@ -80,10 +180,10 @@ export const PROJECTS: IconProject[] = [
     category: "Messaging & Social",
     year: "2026",
     tools: ["Figma", "Adobe Illustrator"],
-    primaryImage: "/assets/work/dova-board.webp",
-    secondaryImage: "/assets/work/dova-iphone.webp",
-    primaryLabel: "Grid + Dark/Light Plate",
-    secondaryLabel: "iPhone Home Screen",
+    primaryImage: "/assets/studio-work/dova-studio.webp",
+    secondaryImage: "/assets/work/dova-board.webp",
+    primaryLabel: "Studio Object",
+    secondaryLabel: "Wireframe & iOS Proof",
     iconSquare: "/assets/icons/icon-dova-light.webp",
     accentColor: "#2C78CD",
     summary:
@@ -106,9 +206,9 @@ export const PROJECTS: IconProject[] = [
     category: "Sports & Logistics",
     year: "2026",
     tools: ["Figma", "Adobe Illustrator"],
-    primaryImage: "/assets/work/unomu-dock.webp",
+    primaryImage: "/assets/studio-work/unomu-studio.webp",
     secondaryImage: "/assets/work/unomu-iphone.webp",
-    primaryLabel: "Dock Context",
+    primaryLabel: "Studio Object",
     secondaryLabel: "iPhone 11:11 Mockup",
     iconSquare: "/assets/icons/icon-unomu.webp",
     accentColor: "#9F0001",
@@ -131,9 +231,9 @@ export const PROJECTS: IconProject[] = [
     category: "Sports & Logistics",
     year: "2026",
     tools: ["Figma", "Adobe Illustrator"],
-    primaryImage: "/assets/work/fubo-dock.webp",
+    primaryImage: "/assets/studio-work/fubo-studio.webp",
     secondaryImage: "/assets/work/fubo-iphone.webp",
-    primaryLabel: "Dock Context",
+    primaryLabel: "Studio Object",
     secondaryLabel: "iPhone Home Screen",
     iconSquare: "/assets/icons/icon-fubo.webp",
     accentColor: "#14532D",
@@ -156,9 +256,9 @@ export const PROJECTS: IconProject[] = [
     category: "Productivity & AI",
     year: "2026",
     tools: ["Figma", "Adobe Illustrator"],
-    primaryImage: "/assets/work/productivity-dock.webp",
+    primaryImage: "/assets/studio-work/leaf-studio.webp",
     secondaryImage: "/assets/work/brazil-chart-short.webp",
-    primaryLabel: "Dock Context",
+    primaryLabel: "Studio Object",
     secondaryLabel: "#1 Brazil Top Charts",
     iconSquare: "/assets/icons/icon-productivity.webp",
     accentColor: "#1A73A5",
@@ -171,8 +271,7 @@ export const PROJECTS: IconProject[] = [
       "Zero fine hairlines — holds at 20px Spotlight",
       "Dual-tone botanical monogram",
     ],
-    sourceUrl:
-      "https://contra.com/p/eeQRXlOE-app-icon-design",
+    sourceUrl: "https://contra.com/p/eeQRXlOE-app-icon-design",
   },
   {
     id: "ai-wave",
@@ -182,8 +281,10 @@ export const PROJECTS: IconProject[] = [
     category: "Productivity & AI",
     year: "2026",
     tools: ["Figma"],
-    primaryImage: "/assets/work/ai-wave-dock.webp",
-    primaryLabel: "Dock Context",
+    primaryImage: "/assets/studio-work/ai-studio.webp",
+    secondaryImage: "/assets/work/ai-wave-dock.webp",
+    primaryLabel: "Studio Object",
+    secondaryLabel: "iOS Dock Preview",
     iconSquare: "/assets/icons/icon-ai.webp",
     accentColor: "#A800CD",
     summary:
@@ -205,8 +306,10 @@ export const PROJECTS: IconProject[] = [
     category: "Messaging & Social",
     year: "2026",
     tools: ["Figma", "Adobe Illustrator"],
-    primaryImage: "/assets/work/social-swoosh-dock.webp",
-    primaryLabel: "Dock Context",
+    primaryImage: "/assets/studio-work/zeta-studio.webp",
+    secondaryImage: "/assets/work/social-swoosh-dock.webp",
+    primaryLabel: "Studio Object",
+    secondaryLabel: "iOS Dock Preview",
     iconSquare: "/assets/icons/icon-social.webp",
     accentColor: "#F16611",
     summary:
@@ -228,8 +331,10 @@ export const PROJECTS: IconProject[] = [
     category: "Consumer & Games",
     year: "2026",
     tools: ["Figma"],
-    primaryImage: "/assets/work/meditation-dock.webp",
-    primaryLabel: "Dock Context",
+    primaryImage: "/assets/studio-work/still-studio.webp",
+    secondaryImage: "/assets/work/meditation-dock.webp",
+    primaryLabel: "Studio Object",
+    secondaryLabel: "iOS Dock Preview",
     iconSquare: "/assets/icons/icon-meditation.webp",
     accentColor: "#E46E00",
     summary:
@@ -252,8 +357,10 @@ export const PROJECTS: IconProject[] = [
     category: "Consumer & Games",
     year: "2026",
     tools: ["Figma"],
-    primaryImage: "/assets/work/pluxi-board.webp",
-    primaryLabel: "iPhone & Variant Sheet",
+    primaryImage: "/assets/studio-work/pluxi-studio.webp",
+    secondaryImage: "/assets/work/pluxi-board.webp",
+    primaryLabel: "Studio Object",
+    secondaryLabel: "iPhone & Variant Sheet",
     iconSquare: "/assets/icons/icon-fubo.webp",
     accentColor: "#EAB308",
     summary:
@@ -265,8 +372,7 @@ export const PROJECTS: IconProject[] = [
       "High-visibility yellow-on-black contrast",
       "Tested directly on iPhone lock & home screens",
     ],
-    sourceUrl:
-      "https://contra.com/p/vLMXOqLL-designed-an-app-icon-for",
+    sourceUrl: "https://contra.com/p/vLMXOqLL-designed-an-app-icon-for",
   },
   {
     id: "deko",
@@ -276,8 +382,10 @@ export const PROJECTS: IconProject[] = [
     category: "Consumer & Games",
     year: "2026",
     tools: ["Figma", "Adobe Illustrator"],
-    primaryImage: "/assets/work/deko-board.webp",
-    primaryLabel: "Character + Identity Sheet",
+    primaryImage: "/assets/studio-work/deko-studio.webp",
+    secondaryImage: "/assets/work/deko-board.webp",
+    primaryLabel: "Studio Object",
+    secondaryLabel: "Character + Identity Sheet",
     iconSquare: "/assets/icons/icon-unomu.webp",
     accentColor: "#84CC16",
     summary:
@@ -418,6 +526,7 @@ export const OFFER_TIERS: OfferTier[] = [
     index: "01",
     name: "Icon Sprint",
     price: "$390",
+    priceNum: 390,
     splitNote: "$195 to start · $195 on staging approval",
     turnaround: "4–5 business days",
     bestFor: "Solo founders & MVP launches needing one unmistakable mark fast.",
@@ -435,6 +544,7 @@ export const OFFER_TIERS: OfferTier[] = [
     index: "02",
     name: "Flagship Icon System",
     price: "$790",
+    priceNum: 790,
     splitNote: "$395 to start · $395 on staging approval",
     turnaround: "6–8 business days",
     bestFor: "Funded apps & growth teams needing Light, Dark, and Tinted parity.",
@@ -453,6 +563,7 @@ export const OFFER_TIERS: OfferTier[] = [
     index: "03",
     name: "Icon + App Brand Kit",
     price: "$1,450",
+    priceNum: 1450,
     splitNote: "$725 to start · $725 on staging approval",
     turnaround: "10–12 business days",
     bestFor: "Founders launching a flagship product who need logo, icon & store presence aligned.",
